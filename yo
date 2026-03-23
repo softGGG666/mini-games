@@ -1,0 +1,152 @@
+import random
+
+
+def casino_game(balance):
+    print('\n ДОБРО ПОЖАЛОВАТЬ В КАЗИНО "КРАСНАЯ СТРАСТЬ"')
+    print('СТАРТОВЫЙ БАЛАНС:', balance)
+    print('-' * 35)
+
+    while balance > 0:
+        print(f'\nТекущий баланс: {balance}')
+        try:
+            bet = int(input('Делай ставку! (0 - выход): '))
+        except ValueError:
+            print('Лупи,брат')
+            continue
+
+        if bet == 0:
+            break
+
+        if bet < 1 or bet > balance:
+            print('Ваще не алё')
+            continue
+
+        try:
+            guess = int(input('Угадай число от 1 до 5: '))
+        except ValueError:
+            print('Вводи число')
+            continue
+
+        if guess < 1 or guess > 5:
+            print('Числа должны быть ОТ 1 ДО 5')
+            continue
+
+        win_number = random.randint(1, 5)
+        print('Выпало число:', win_number)
+
+        if guess == win_number:
+            balance += bet
+            print('  Поздравляю!')
+        else:
+            balance -= bet
+            print('Проигрыш')
+
+    print('Выход из казино')
+    return balance
+
+
+def nickname_generator(balance):
+    if balance < 1:
+        print(' Недостаточно поинтов')
+        return balance
+
+    pervoe = [
+        "саня", "триплекс", "турбина", "камыш", "щека",
+        "рогатка", "ливерпуль", "абоба", "артем", "запой"
+    ]
+
+    vtoroe = [
+        "лысый", "натурал", "вертолет", "футболист", "нога",
+        "смерть", "ножницы", "валакас", "рыжий", "чайник"
+    ]
+
+    print('\n ГЕНЕРАТОР НИКНЕЙМОВ')
+    name = input('Нажми Enter или введи суффикс: ')
+
+    balance -= 1
+    nickname = random.choice(pervoe) + "_" + random.choice(vtoroe)
+
+    if name:
+        nickname += "_" + name
+
+    print(' Твой невероятный никнейм:', nickname)
+    return balance
+
+
+def take_loan(balance, loan_taken):
+    if loan_taken:
+        print('Тут не обманешь!')
+        return balance, loan_taken
+
+    if balance > 0:
+        print('Только при бэд бэлэнс,мэн')
+        return balance, loan_taken
+
+    balance += 10
+    loan_taken = True
+    print(' Вам одобрено 10 поинтов')
+    return balance, loan_taken
+
+
+def monetka_game(balance):
+    if balance < 1:
+        print(' Недостаточно поинтов')
+        return balance
+
+    print('\n ИГРА Олега ЛСП')
+    print('1 — Орёл')
+    print('2 — Решка')
+
+    choice = input('Твой выбор: ')
+
+    if choice not in ('1', '2'):
+        print('Неверное значение!')
+        return balance
+
+    balance -= 1
+    coin = random.randint(1, 2)
+
+    if coin == int(choice):
+        balance += 2
+        print('✅ Поздравляю! лови +1 поинт')
+    else:
+        print('Не повезло')
+
+    return balance
+
+
+def main_menu():
+    balance = 10
+    loan_taken = False
+
+    while True:
+        print('\n===  МИНИ-ИГРЫ ===')
+        print(f' Баланс: {balance}')
+        print('1 - Казик')
+        print('2 - Генератор шнюкнеймов (1 поинт)')
+        print('3 — Взять займ (+10)')
+        print('4 - Орёл и Решка (1 поинт)')
+        print('0 — Выход')
+        choice = input('Выбор: ')
+
+        if choice == '1':
+            balance = casino_game(balance)
+
+        elif choice == '2':
+            balance = nickname_generator(balance)
+
+        elif choice == '3':
+            balance, loan_taken = take_loan(balance, loan_taken)
+
+        elif choice == '4':
+            balance=monetka_game(balance)
+
+        elif choice == '0':
+            print(' Выход. Итоговый баланс:', balance)
+            break
+
+        else:
+            print('Такого пункта нет')
+
+
+main_menu()
